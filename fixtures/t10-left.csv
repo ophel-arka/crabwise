@@ -1,0 +1,8 @@
+id,product,price,note
+A01,Atlas,12.00,"Blue, small"
+A02,Luna,8.00,"First line
+Second line"
+A03,Orion,9.00,
+A04,Sol,4.00,Trial
+A04,Sol,5.00,Extra
+A05,Nova,6.00,Final

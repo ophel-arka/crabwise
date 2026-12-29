@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "kind": "merge",
+  "limits": {
+    "timeout_ms": null,
+    "max_memory_mib": 512,
+    "max_myers_work": 100000000
+  },
+  "rules": {
+    "profile": "plain",
+    "keep_comments": false,
+    "ignore_case": false,
+    "ignore_leading_space": false,
+    "ignore_inner_space": false,
+    "ignore_trailing_space": false,
+    "ignore_eol": false,
+    "ignore_blank_lines": false,
+    "ignore_unimportant_orphans": false,
+    "weights": [],
+    "substitutions": []
+  },
+  "algorithm": "standard",
+  "settings": {
+    "similarity": true,
+    "skew_tolerance": 2000,
+    "max_work": 100000000
+  },
+  "pairing": "by_position",
+  "policy": {
+    "nearby": 1
+  },
+  "encodings": [
+    "utf8",
+    "utf8",
+    "utf8"
+  ],
+  "encoding": "utf8",
+  "marker_ending": "lf",
+  "stats": {
+    "rows": 4,
+    "insertion_alignments": 1,
+    "work": 22,
+    "dp_cells": 7,
+    "standard_fallbacks": 0
+  },
+  "sections": [
+    {
+      "rows": {
+        "start": 0,
+        "end": 1
+      },
+      "base": {
+        "start": 0,
+        "end": 1
+      },
+      "left": {
+        "start": 0,
+        "end": 1
+      },
+      "right": {
+        "start": 0,
+        "end": 1
+      },
+      "origin": "base",
+      "differences": {
+        "base_left": "equal",
+        "base_right": "equal",
+        "left_right": "equal"
+      }
+    },
+    {
+      "rows": {
+        "start": 1,
+        "end": 2
+      },
+      "base": {
+        "start": 1,
+        "end": 1
+      },
+      "left": {
+        "start": 1,
+        "end": 2
+      },
+      "right": {
+        "start": 1,
+        "end": 2
+      },
+      "origin": "both",
+      "differences": {
+        "base_left": "important",
+        "base_right": "important",
+        "left_right": "equal"
+      }
+    },
+    {
+      "rows": {
+        "start": 2,
+        "end": 3
+      },
+      "base": {
+        "start": 1,
+        "end": 1
+      },
+      "left": {
+        "start": 2,
+        "end": 3
+      },
+      "right": {
+        "start": 2,
+        "end": 3
+      },
+      "origin": "conflict",
+      "differences": {
+        "base_left": "important",
+        "base_right": "important",
+        "left_right": "important"
+      },
+      "cause": "concurrent_insertion",
+      "conflict": 1
+    },
+    {
+      "rows": {
+        "start": 3,
+        "end": 4
+      },
+      "base": {
+        "start": 1,
+        "end": 2
+      },
+      "left": {
+        "start": 3,
+        "end": 4
+      },
+      "right": {
+        "start": 3,
+        "end": 4
+      },
+      "origin": "base",
+      "differences": {
+        "base_left": "equal",
+        "base_right": "equal",
+        "left_right": "equal"
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "id": 1,
+      "kind": "direct",
+      "base": {
+        "start": 1,
+        "end": 1
+      },
+      "left": {
+        "start": 2,
+        "end": 3
+      },
+      "right": {
+        "start": 2,
+        "end": 3
+      },
+      "sections": {
+        "start": 2,
+        "end": 3
+      },
+      "resolution": null
+    }
+  ],
+  "unresolved": 1
+}

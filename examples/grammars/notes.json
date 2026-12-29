@@ -1,0 +1,14 @@
+{
+  "name": "notes",
+  "extensions": ["notes", "memo*"],
+  "rules": [
+    {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+    {"kind": "region", "element": "comment", "start": "«", "end": "»", "multiline": true},
+    {"kind": "token", "element": "comment", "pattern": "#.*"},
+    {"kind": "words", "element": "keyword", "pattern": "[A-Za-z_][A-Za-z_0-9]*",
+     "words": ["section", "title"], "insensitive": true}
+  ],
+  "ignore": ["comment"],
+  "fold_case": ["keyword"],
+  "weights": [["wp3", "(?i)^section\\b"]]
+}

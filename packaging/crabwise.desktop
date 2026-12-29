@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Crabwise
+GenericName=File Comparison and Merge
+GenericName[it]=Confronto e unione di file
+Comment=Compare files and folders and merge text changes
+Comment[it]=Confronta file e cartelle e unisci le modifiche al testo
+Exec=crabwise
+Icon=crabwise
+Terminal=false
+Categories=Development;
+Keywords=diff;merge;compare;folders;
+Keywords[it]=diff;merge;confronto;cartelle;

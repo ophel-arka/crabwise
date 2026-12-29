@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crabwise table comparison v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "limits", "alignment", "by_name", "keys", "tables", "columns", "rows", "different_rows", "ambiguous_rows", "different_columns"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "table"},
+    "limits": {
+      "type": "object",
+      "required": ["timeout_ms", "max_memory_mib", "max_myers_work"],
+      "properties": {
+        "timeout_ms": {"type": ["integer", "null"], "minimum": 0},
+        "max_memory_mib": {"type": "integer", "minimum": 1},
+        "max_myers_work": {"type": "integer", "minimum": 1}
+      }
+    },
+    "alignment": {"enum": ["auto", "position", "key"]},
+    "by_name": {"type": "boolean"},
+    "keys": {"$ref": "#/$defs/indices"},
+    "tables": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/table"}},
+    "columns": {"type": "array", "items": {"$ref": "#/$defs/column"}},
+    "rows": {"type": "array", "items": {"$ref": "#/$defs/row"}},
+    "different_rows": {"$ref": "#/$defs/index"},
+    "ambiguous_rows": {"$ref": "#/$defs/index"},
+    "different_columns": {"$ref": "#/$defs/index"}
+  },
+  "$defs": {
+    "index": {"type": "integer", "minimum": 0},
+    "indices": {"type": "array", "items": {"$ref": "#/$defs/index"}},
+    "pair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": ["integer", "null"], "minimum": 0}},
+    "span": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {"start": {"$ref": "#/$defs/index"}, "end": {"$ref": "#/$defs/index"}}
+    },
+    "cell": {
+      "type": "object",
+      "required": ["line", "source_bytes", "quoted", "value"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "source_bytes": {"$ref": "#/$defs/span"},
+        "quoted": {"type": "boolean"},
+        "value": {"type": "string"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["line", "cells"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "cells": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cell"}}
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["delimiter", "encoding", "width", "header", "records"],
+      "properties": {
+        "delimiter": {"type": "string", "minLength": 1, "maxLength": 1},
+        "encoding": {"enum": ["utf8", "utf8_bom", "utf16_le", "utf16_be", "utf16_le_no_bom", "utf16_be_no_bom", "windows_1252", "iso_8859_1", "iso_8859_15", "windows_1250", "windows_1251", "cp850", "cp437", "shift_jis", "gb18030"]},
+        "width": {"$ref": "#/$defs/index"},
+        "header": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/record"}]},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/record"}}
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": ["indices", "status"],
+      "properties": {
+        "indices": {"$ref": "#/$defs/pair"},
+        "status": {"enum": ["same", "left_only", "right_only", "moved", "renamed", "ambiguous"]}
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": ["indices", "status", "reason", "changes"],
+      "properties": {
+        "indices": {"$ref": "#/$defs/pair"},
+        "status": {"enum": ["same", "changed", "left_only", "right_only", "ambiguous"]},
+        "reason": {"enum": [null, "duplicate_key", "empty_key", "missing_key"]},
+        "changes": {"$ref": "#/$defs/indices"}
+      }
+    }
+  }
+}

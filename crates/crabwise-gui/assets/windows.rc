@@ -1,0 +1,28 @@
+#include "crabwise-version.h"
+
+// GPUI loads the application icon from resource 1.
+1 ICON "crabwise.ico"
+
+1 VERSIONINFO
+FILEVERSION CW_VERSION
+PRODUCTVERSION CW_VERSION
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Crabwise"
+            VALUE "FileVersion", CW_VERSION_STR
+            VALUE "InternalName", "crabwise"
+            VALUE "OriginalFilename", "crabwise.exe"
+            VALUE "ProductName", "Crabwise"
+            VALUE "ProductVersion", CW_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

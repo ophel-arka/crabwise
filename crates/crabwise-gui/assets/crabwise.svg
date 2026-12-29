@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="256" height="256" viewBox="0 0 128 128">
+  <title>Crabwise</title>
+  <defs>
+    <linearGradient id="tile" x2="0.35" y2="1">
+      <stop stop-color="#343F84"/>
+      <stop offset="0.53" stop-color="#1B2550"/>
+      <stop offset="1" stop-color="#101730"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="56" y2="103">
+      <stop stop-color="#A2E9FF"/>
+      <stop offset="0.53" stop-color="#5ABFFF"/>
+      <stop offset="1" stop-color="#5886FC"/>
+    </linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="56" y2="103">
+      <stop stop-color="#A3FFE7"/>
+      <stop offset="0.53" stop-color="#54E6BD"/>
+      <stop offset="1" stop-color="#20CBB0"/>
+    </linearGradient>
+    <g id="half">
+      <!-- Two raised claws, with the opening of each pointing inwards. -->
+      <path d="M25 21C16 23 10 32 11 42C12 53 21 59 32 57L39 66L47 57L40 50
+               C44 46 46 41 45 34Q45 31 42 32L29 37L28 23Q28 20 25 21Z"/>
+      <path d="M38 66H24Q21 66 19 69L12 78Q10 82 13 85Q16 88 20 84L27 76H40Z"/>
+      <path d="M42 79L29 89Q26 91 26 95V101A5 5 0 0 0 36 101V96L50 87Z"/>
+      <path d="M62 46H55C41 46 31 57 31 71C31 86 43 96 58 96H62Z"/>
+      <rect x="44" y="58" width="10" height="15" rx="5" fill="#121D40"/>
+    </g>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="29" fill="url(#tile)" stroke="#596AA3" stroke-width="2"/>
+  <use xlink:href="#half" fill="url(#left)"/>
+  <use xlink:href="#half" fill="url(#right)" transform="translate(128 0) scale(-1 1)"/>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crabwise folder report v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "limits", "roots", "mode", "ignore_name_case", "ignore_unimportant", "include", "exclude", "inventory_complete", "interrupted", "counts", "entries"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "folders"},
+    "limits": {
+      "type": "object",
+      "required": ["timeout_ms", "max_memory_mib", "max_myers_work"],
+      "properties": {
+        "timeout_ms": {"type": ["integer", "null"], "minimum": 0},
+        "max_memory_mib": {"type": "integer", "minimum": 1},
+        "max_myers_work": {"type": "integer", "minimum": 1}
+      }
+    },
+    "roots": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+    "mode": {"enum": ["bytes", "text"]},
+    "input_encodings": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"enum": [null, "utf8", "utf8_bom", "utf16_le", "utf16_be", "utf16_le_no_bom", "utf16_be_no_bom", "windows_1252", "iso_8859_1", "iso_8859_15", "windows_1250", "windows_1251", "cp850", "cp437", "shift_jis", "gb18030"]}},
+    "ignore_name_case": {"type": "boolean"},
+    "ignore_unimportant": {"type": "boolean"},
+    "include": {"type": "array", "items": {"type": "string"}},
+    "exclude": {"type": "array", "items": {"type": "string"}},
+    "inventory_complete": {"type": "boolean"},
+    "interrupted": {"type": ["string", "null"]},
+    "counts": {"$ref": "#/$defs/counts"},
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "required": ["directory", "left_only", "right_only", "type_conflict", "identical", "equivalent", "different", "skipped", "error", "pending"],
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "item": {
+      "type": ["object", "null"],
+      "required": ["path", "kind", "size", "modified_ns"],
+      "properties": {
+        "path": {"type": "string"},
+        "kind": {"enum": ["file", "directory", "link", "special", "unknown"]},
+        "size": {"type": ["integer", "null"], "minimum": 0},
+        "modified_ns": {"type": ["integer", "null"]}
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["path", "left", "right", "status", "criterion", "profile", "binary", "error"],
+      "properties": {
+        "path": {"type": "string"},
+        "left": {"$ref": "#/$defs/item"},
+        "right": {"$ref": "#/$defs/item"},
+        "status": {"enum": ["directory", "left_only", "right_only", "type_conflict", "identical", "equivalent", "different", "skipped", "error", "pending"]},
+        "criterion": {"enum": ["none", "metadata", "bytes", "text"]},
+        "profile": {"type": ["string", "null"]},
+        "binary": {"type": "boolean"},
+        "error": {"type": ["string", "null"]},
+        "descendants": {"$ref": "#/$defs/counts"}
+      }
+    }
+  }
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "name": "plain",
+    "extensions": [],
+    "rules": []
+  },
+  {
+    "name": "rust",
+    "extensions": ["rs"],
+    "weights": [["wp3","^\\s*(?:pub\\s+)?(?:struct|enum|trait|impl)\\b"],["wp2","^\\s*(?:pub\\s+)?(?:async\\s+)?fn\\b"]],
+    "rules": [
+      {"kind": "token", "element": "identifier", "pattern": "r#[_\\p{XID_Start}]\\p{XID_Continue}*"},
+      {"kind": "token", "element": "directive", "pattern": "#!?\\[[_\\p{XID_Start}]\\p{XID_Continue}*|[_\\p{XID_Start}]\\p{XID_Continue}*!\\B"},
+      {"kind": "token", "element": "lifetime", "pattern": "'[_\\p{XID_Start}]\\p{XID_Continue}*"},
+      {"kind": "words", "element": "keyword", "pattern": "[_\\p{XID_Start}]\\p{XID_Continue}*", "words": [
+        "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum",
+        "extern", "false", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "match",
+        "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct",
+        "super", "trait", "true", "type", "union", "unsafe", "use", "where", "while", "yield",
+        "bool", "char", "str", "i8", "i16", "i32", "i64", "i128", "isize", "u8", "u16", "u32",
+        "u64", "u128", "usize", "f32", "f64"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:0x[0-9a-fA-F_]+|0o[0-7_]+|0b[01_]+|[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9_]+)?)(?:[iu](?:8|16|32|64|128|size)|f(?:32|64))?"},
+      {"kind": "token", "element": "operator", "pattern": "(?:\\.\\.=|\\.\\.|::|=>|->|&&|\\|\\||<<=?|>>=?|[-+*/%|&^!=<>]=|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "bash",
+    "extensions": ["sh"],
+    "ignore": [],
+    "rules": [
+      {"kind": "region", "element": "string", "start": "\\$?'", "end": "'", "multiline": true},
+      {"kind": "region", "element": "string", "start": "\\$?\"", "end": "\"", "escape": "\\", "multiline": true},
+      {"kind": "token", "element": "environment_var", "pattern": "\\$(?:[?@#!*$-]|[a-zA-Z0-9_]+|\\{[a-zA-Z_][a-zA-Z0-9_]*\\})"},
+      {"kind": "token", "element": "comment", "pattern": "#.*"},
+      {"kind": "words", "element": "keyword", "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "if", "then", "else", "elif", "fi", "for", "while", "until", "function", "case", "in",
+        "esac", "do", "done", "select", "time", "coproc", "break", "continue", "declare",
+        "typeset", "alias", "command", "builtin", "eval", "read", "readonly", "source", "export",
+        "return", "exit", "echo", "printf", "local", "shift", "trap", "set", "unset", "unalias",
+        "let", "test", "true", "false", "cd", "exec", "getopts", "wait", "jobs", "kill", "pwd",
+        "pushd", "popd", "type", "history", "bg", "fg", "umask", "shopt", "dirs", "help", "bind",
+        "caller", "compgen", "complete", "disown", "enable", "fc", "hash", "logout", "mapfile",
+        "readarray", "times", "ulimit", "suspend"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:0[xX][a-fA-F0-9]+|[0-9]+(?:\\.[0-9]+)?)"},
+      {"kind": "token", "element": "operator", "pattern": "[+*/%=.!:;(){}\\[\\],<>?#|&^~-]"}
+    ]
+  },
+  {
+    "name": "cpp",
+    "extensions": ["c","cc","cpp","h","hpp","m"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "//.*"},
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "region", "element": "string", "start": "@\"", "end": "\"", "multiline": true, "doubled": true},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "token", "element": "directive", "pattern": "#[ \\t]*(?:include|import|pragma|define|undef|if|ifdef|ifndef|elif|else|endif|error|warning|line)\\b"},
+      {"kind": "token", "element": "keyword", "pattern": "@(?:interface|implementation|property|synthesize|autoreleasepool|end|class|protocol|selector|catch|try|throw|finally|private|public|protected|dynamic)\\b"},
+      {"kind": "words", "element": "keyword", "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "alignas", "alignof", "and", "and_eq", "asm", "auto", "bitand", "bitor", "bool", "break",
+        "case", "catch", "char", "char8_t", "char16_t", "char32_t", "class", "compl", "concept",
+        "const", "consteval", "constexpr", "constinit", "const_cast", "continue", "co_await",
+        "co_return", "co_yield", "decltype", "default", "delete", "do", "double", "dynamic_cast",
+        "else", "enum", "explicit", "export", "extern", "false", "float", "for", "friend", "goto",
+        "if", "inline", "int", "long", "mutable", "namespace", "new", "noexcept", "not", "not_eq",
+        "nullptr", "operator", "or", "or_eq", "private", "protected", "public", "register",
+        "reinterpret_cast", "requires", "return", "short", "signed", "sizeof", "static",
+        "static_assert", "static_cast", "struct", "switch", "template", "this", "thread_local",
+        "throw", "true", "try", "typedef", "typeid", "typename", "union", "unsigned", "using",
+        "virtual", "void", "volatile", "wchar_t", "while", "xor", "xor_eq", "restrict", "_Atomic",
+        "_Bool", "_Complex", "_Noreturn", "_Static_assert", "_Thread_local"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:0[xX][a-fA-F0-9]+|[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"},
+      {"kind": "token", "element": "operator", "pattern": "(?:>>>=?|<<=|>>=|===|!==|=>|->|::|\\+\\+|--|&&|\\|\\||<<|>>|[-+*/%|&^!=<>]=|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "csharp",
+    "extensions": ["cs","csx"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "//.*"},
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "region", "element": "string", "start": "\\$*\"{3,}", "end": "\"{3,}", "fence": "\"", "multiline": true},
+      {"kind": "region", "element": "string", "start": "(?:\\$?@|@\\$)\"", "end": "\"", "multiline": true, "doubled": true},
+      {"kind": "region", "element": "string", "start": "\\$?\"", "end": "\"", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "token", "element": "directive", "pattern": "#[ \\t]*(?:if|elif|else|endif|define|undef|warning|error|line|region|endregion|pragma|nullable|load|r)\\b"},
+      {"kind": "token", "element": "identifier", "pattern": "@[_\\p{XID_Start}][_\\p{XID_Continue}]*"},
+      {"kind": "words", "element": "keyword", "pattern": "[_\\p{XID_Start}][_\\p{XID_Continue}]*", "words": [
+        "abstract", "as", "base", "bool", "break", "byte", "case", "catch", "char", "checked",
+        "class", "const", "continue", "decimal", "default", "delegate", "do", "double", "else",
+        "enum", "event", "explicit", "extern", "false", "finally", "fixed", "float", "for",
+        "foreach", "goto", "if", "implicit", "in", "int", "interface", "internal", "is", "lock",
+        "long", "namespace", "new", "null", "object", "operator", "out", "override", "params",
+        "private", "protected", "public", "readonly", "ref", "return", "sbyte", "sealed", "short",
+        "sizeof", "stackalloc", "static", "string", "struct", "switch", "this", "throw", "true",
+        "try", "typeof", "uint", "ulong", "unchecked", "unsafe", "ushort", "using", "virtual",
+        "void", "volatile", "while", "add", "alias", "allows", "and", "ascending", "args",
+        "async", "await", "by", "descending", "dynamic", "equals", "extension", "field", "file",
+        "from", "get", "global", "group", "init", "into", "join", "let", "managed", "nameof",
+        "nint", "not", "notnull", "nuint", "on", "or", "orderby", "partial", "record", "remove",
+        "required", "scoped", "select", "set", "unmanaged", "value", "var", "when", "where",
+        "with", "yield"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?i:(?:0x_?[0-9a-f][0-9a-f_]*|0b_?[01][01_]*)[ul]{0,2}|(?:[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?|\\.[0-9][0-9_]*)(?:e[+-]?[0-9][0-9_]*)?(?:[fdm]|ul?|lu?)?)"},
+      {"kind": "token", "element": "operator", "pattern": "(?:>>>=?|<<=?|>>=?|=>|->|::|\\+\\+|--|&&|\\|\\||\\?\\?=?|\\?\\.|\\.\\.|[-+*/%|&^!=<>]=|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "css",
+    "extensions": ["css"],
+    "rules": [
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "token", "element": "string", "pattern": "(?i:url)\\(\\s*(?:\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|(?:\\\\.|[^\\s\\\\\"'()])*)\\s*\\)"},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "token", "element": "directive", "pattern": "@-?[_\\p{L}][\\w-]*|(?i:![ \\t]*important)\\b"},
+      {"kind": "token", "element": "environment_var", "pattern": "--[\\w-]+"},
+      {"kind": "token", "element": "number", "pattern": "#(?:[a-fA-F0-9]{8}|[a-fA-F0-9]{6}|[a-fA-F0-9]{3,4})\\b"},
+      {"kind": "token", "element": "number", "pattern": "[+-]?(?:[0-9]*\\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?(?:%|[a-zA-Z]+)?"},
+      {"kind": "token", "element": "identifier", "pattern": "[.#]-?[_\\p{L}][\\w-]*"},
+      {"kind": "words", "element": "keyword", "pattern": "-?[_\\p{L}][\\w-]*", "insensitive": true, "words": [
+        "align-content", "align-items", "align-self", "animation", "animation-delay",
+        "animation-direction", "animation-duration", "animation-fill-mode",
+        "animation-iteration-count", "animation-name", "animation-play-state",
+        "animation-timing-function", "appearance", "aspect-ratio", "backdrop-filter",
+        "backface-visibility", "background", "background-attachment", "background-blend-mode",
+        "background-clip", "background-color", "background-image", "background-origin",
+        "background-position", "background-repeat", "background-size", "block-size", "border",
+        "border-bottom", "border-bottom-color", "border-color", "border-image", "border-left",
+        "border-radius", "border-right", "border-style", "border-top", "border-width", "bottom",
+        "box-shadow", "box-sizing", "clear", "clip", "clip-path", "color", "color-scheme",
+        "column-gap", "columns", "container", "container-name", "container-type", "content",
+        "cursor", "direction", "display", "fill", "filter", "flex", "flex-basis",
+        "flex-direction", "flex-flow", "flex-grow", "flex-shrink", "flex-wrap", "float", "font",
+        "font-family", "font-size", "font-style", "font-weight", "gap", "grid", "grid-area",
+        "grid-auto-columns", "grid-auto-flow", "grid-auto-rows", "grid-column", "grid-row",
+        "grid-template", "grid-template-areas", "grid-template-columns", "grid-template-rows",
+        "height", "inline-size", "inset", "isolation", "justify-content", "justify-items",
+        "justify-self", "left", "letter-spacing", "line-height", "list-style", "margin",
+        "margin-block", "margin-bottom", "margin-inline", "margin-left", "margin-right",
+        "margin-top", "mask", "max-height", "max-width", "min-height", "min-width", "object-fit",
+        "opacity", "order", "outline", "overflow", "overflow-wrap", "overflow-x", "overflow-y",
+        "padding", "padding-block", "padding-bottom", "padding-inline", "padding-left",
+        "padding-right", "padding-top", "perspective", "place-content", "place-items",
+        "pointer-events", "position", "resize", "right", "rotate", "row-gap", "scale",
+        "scroll-behavior", "stroke", "stroke-width", "text-align", "text-decoration",
+        "text-overflow", "text-shadow", "text-transform", "top", "transform", "transform-origin",
+        "transition", "transition-delay", "transition-duration", "transition-property",
+        "transition-timing-function", "translate", "user-select", "vertical-align", "visibility",
+        "white-space", "width", "word-break", "word-spacing", "z-index", "after", "before",
+        "checked", "disabled", "empty", "enabled", "first-child", "focus", "focus-visible",
+        "focus-within", "has", "hover", "is", "last-child", "not", "nth-child", "placeholder",
+        "root", "where", "auto", "absolute", "block", "border-box", "center", "column",
+        "currentColor", "fixed", "hidden", "inherit", "initial", "inline", "inline-block",
+        "inline-flex", "inline-grid", "none", "relative", "revert", "row", "solid", "sticky",
+        "transparent", "unset", "attr", "calc", "clamp", "color-mix", "env", "fit-content", "hsl",
+        "hsla", "lab", "linear-gradient", "min", "max", "minmax", "oklch", "radial-gradient",
+        "repeat", "rgb", "rgba", "url", "var"
+      ]},
+      {"kind": "token", "element": "operator", "pattern": "(?:[~|^$*]=|::|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "cobol",
+    "extensions": ["cbl","cob","cpy*"],
+    "ignore": ["comment","line_number"],
+    "fold_case": ["keyword","identifier","number"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "^.{6}\\*.*"},
+      {"kind": "token", "element": "line_number", "pattern": "^[0-9]{6}"},
+      {"kind": "columns", "element": "line_number", "first": 73, "last": 80},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "token", "element": "number", "pattern": "[0-9]+\\.[0-9]+"},
+      {"kind": "words", "element": "keyword", "pattern": "[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*", "words": [
+        "ACCEPT", "ACCESS", "ADD", "AFTER", "ALL", "ALPHABET", "ALPHABETIC", "ALPHANUMERIC",
+        "ALSO", "ALTER", "AND", "ANY", "ARE", "AREA", "ASCENDING", "ASSIGN", "AT", "BEFORE",
+        "BINARY", "BLANK", "BLOCK", "BOTTOM", "BY", "CALL", "CANCEL", "CHARACTER", "CHARACTERS",
+        "CLASS", "CLOSE", "COBOL", "CODE", "COMMON", "COMPUTE", "CONFIGURATION", "CONTAINS",
+        "CONTINUE", "CONTROL", "CONVERTING", "COPY", "CORRESPONDING", "COUNT", "CURRENCY", "DATA",
+        "DEBUGGING", "DECIMAL-POINT", "DECLARATIVES", "DELETE", "DELIMITED", "DELIMITER",
+        "DEPENDING", "DESCENDING", "DISPLAY", "DIVIDE", "DIVISION", "EJECT", "ELSE", "END",
+        "END-ADD", "END-CALL", "END-EVALUATE", "END-IF", "END-PERFORM", "END-READ", "END-SEARCH",
+        "END-STRING", "END-WRITE", "ENVIRONMENT", "EQUAL", "ERROR", "EVALUATE", "EVERY",
+        "EXCEPTION", "EXIT", "EXTEND", "EXTERNAL", "FALSE", "FD", "FILE", "FILE-CONTROL",
+        "FILLER", "FINAL", "FIRST", "FOOTING", "FOR", "FROM", "FUNCTION", "GENERATE", "GIVING",
+        "GLOBAL", "GO", "GOBACK", "GREATER", "GROUP", "HAS", "HEADING", "HIGH-VALUES", "I-O",
+        "IDENTIFICATION", "IF", "IN", "INDEX", "INDEXED", "INITIAL", "INITIALIZE", "INPUT",
+        "INPUT-OUTPUT", "INSPECT", "INTO", "INVALID", "IS", "JUSTIFIED", "KEY", "LABEL", "LAST",
+        "LEADING", "LEFT", "LENGTH", "LESS", "LIMIT", "LINE", "LINES", "LINKAGE", "LOCK",
+        "LOW-VALUES", "MERGE", "MODE", "MOVE", "MULTIPLY", "NATIVE", "NEXT", "NO", "NOT", "NULL",
+        "NUMERIC", "OBJECT", "OCCURS", "OF", "OFF", "ON", "OPEN", "OPTIONAL", "OR", "ORDER",
+        "ORGANIZATION", "OTHER", "OUTPUT", "OVERFLOW", "PACKED-DECIMAL", "PERFORM", "PIC",
+        "PICTURE", "POINTER", "PROCEDURE", "PROGRAM", "PROGRAM-ID", "RANDOM", "READ", "RECORD",
+        "RECORDS", "REDEFINES", "REFERENCE", "RELATIVE", "REMAINDER", "REPLACE", "RETURN",
+        "RETURNING", "REWRITE", "RIGHT", "ROUNDED", "RUN", "SEARCH", "SECTION", "SELECT",
+        "SENTENCE", "SEQUENTIAL", "SET", "SIGN", "SIZE", "SORT", "SORT-MERGE", "SOURCE", "SPACE",
+        "SPACES", "STANDARD", "START", "STATUS", "STOP", "STRING", "SUBTRACT", "SUM", "TALLYING",
+        "TERMINATE", "TEST", "THAN", "THEN", "THROUGH", "THRU", "TIME", "TIMES", "TO", "TRAILING",
+        "TRUE", "TYPE", "UNIT", "UNSTRING", "UNTIL", "UP", "UPON", "USAGE", "USE", "USING",
+        "VALUE", "VALUES", "VARYING", "WHEN", "WITH", "WORKING-STORAGE", "WRITE", "ZERO", "ZEROS"
+      ]},
+      {"kind": "token", "element": "operator", "pattern": "(?:<>|<=|>=|:=|\\.\\.|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "dfm",
+    "extensions": ["dfm","fmx","nfm","xfm"],
+    "fold_case": ["keyword","identifier","number"],
+    "weights": [["wp4","(?i)^\\s*object"]],
+    "rules": [
+      {"kind": "token", "element": "string", "pattern": "(?:'[^\\x27]*(?:''[^']*)*'|#[0-9]+)"},
+      {"kind": "words", "element": "keyword", "insensitive": true, "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "object", "inherited", "inline", "end"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:\\$[A-Fa-f0-9]+|[0-9]+(?:\\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?)"},
+      {"kind": "token", "element": "operator", "pattern": "(?:<>|<=|>=|:=|\\.\\.|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "pascal",
+    "extensions": ["dpk","dpr","inc","pas"],
+    "fold_case": ["keyword","identifier","number","directive"],
+    "weights": [["wp4","(?i)=\\s*class\\s*\\(.*\\)"],["wp3","(?i)^\\s*(?:procedure|function)"],["wp1","(?i)^\\s*begin\\s*$"],["wp1","(?i)^\\s*end;?\\s*$"]],
+    "rules": [
+      {"kind": "region", "element": "directive", "start": "\\{\\$", "end": "\\}", "multiline": true},
+      {"kind": "region", "element": "comment", "start": "\\{", "end": "\\}", "multiline": true},
+      {"kind": "region", "element": "comment", "start": "\\(\\*", "end": "\\*\\)", "multiline": true},
+      {"kind": "token", "element": "comment", "pattern": "//.*"},
+      {"kind": "token", "element": "string", "pattern": "(?:'[^\\x27]*(?:''[^']*)*'|#[0-9]+)"},
+      {"kind": "words", "element": "keyword", "insensitive": true, "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "absolute", "abstract", "and", "array", "as", "asm", "assembler", "at", "automated",
+        "begin", "case", "cdecl", "class", "const", "constructor", "contains", "default",
+        "deprecated", "destructor", "dispid", "dispinterface", "div", "do", "downto", "dynamic",
+        "else", "end", "except", "experimental", "export", "exports", "external", "far", "file",
+        "final", "finalization", "finally", "for", "forward", "function", "goto", "helper", "if",
+        "implementation", "in", "index", "inherited", "initialization", "inline", "interface",
+        "is", "label", "library", "local", "message", "mod", "name", "near", "nil", "nodefault",
+        "not", "object", "of", "on", "operator", "or", "out", "overload", "override", "package",
+        "packed", "pascal", "platform", "private", "procedure", "program", "property",
+        "protected", "public", "published", "raise", "read", "readonly", "record", "reference",
+        "register", "reintroduce", "repeat", "requires", "resident", "resourcestring", "safecall",
+        "sealed", "set", "shl", "shr", "static", "stdcall", "stored", "strict", "string", "then",
+        "threadvar", "to", "try", "type", "unit", "unsafe", "until", "uses", "var", "varargs",
+        "virtual", "while", "with", "write", "writeonly", "xor"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:\\$[A-Fa-f0-9]+|[0-9]+(?:\\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?)"},
+      {"kind": "token", "element": "operator", "pattern": "(?:<>|<=|>=|:=|\\.\\.|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "html",
+    "extensions": ["ascx","asp","aspx","htm","html"],
+    "fold_case": ["keyword"],
+    "rules": [
+      {"kind": "region", "element": "comment", "start": "<!--", "end": "-->", "multiline": true},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\""},
+      {"kind": "region", "element": "string", "start": "'", "end": "'"},
+      {"kind": "token", "element": "keyword", "pattern": "</?[A-Za-z][A-Za-z0-9:_-]*>?|&(?:#[0-9]+|[A-Za-z][a-zA-Z0-9]+);"},
+      {"kind": "token", "element": "operator", "pattern": "[,=]"}
+    ]
+  },
+  {
+    "name": "java",
+    "extensions": ["jav","java"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "//.*"},
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "words", "element": "keyword", "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class",
+        "const", "continue", "default", "do", "double", "else", "enum", "extends", "final",
+        "finally", "float", "for", "goto", "if", "implements", "import", "instanceof", "int",
+        "interface", "long", "native", "new", "package", "private", "protected", "public",
+        "return", "short", "static", "strictfp", "super", "switch", "synchronized", "this",
+        "throw", "throws", "transient", "try", "void", "volatile", "while", "true", "false",
+        "null"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"},
+      {"kind": "token", "element": "operator", "pattern": "(?:>>>=?|<<=|>>=|===|!==|=>|->|::|\\+\\+|--|&&|\\|\\||<<|>>|[-+*/%|&^!=<>]=|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "javascript",
+    "extensions": ["js"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "//.*"},
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "token", "element": "string", "pattern": "/(?:\\\\.|[^/\\\\])+/[gimuy]+"},
+      {"kind": "words", "element": "keyword", "pattern": "[a-zA-Z$_][a-zA-Z0-9$_]*", "words": [
+        "as", "async", "await", "break", "case", "catch", "class", "const", "continue",
+        "debugger", "default", "delete", "do", "else", "enum", "export", "extends", "false",
+        "finally", "for", "from", "function", "get", "if", "implements", "import", "in",
+        "instanceof", "interface", "let", "new", "null", "of", "package", "private", "protected",
+        "public", "return", "set", "static", "super", "switch", "this", "throw", "true", "try",
+        "typeof", "var", "void", "while", "with", "yield"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"},
+      {"kind": "token", "element": "operator", "pattern": "(?:>>>=?|<<=|>>=|===|!==|=>|->|::|\\+\\+|--|&&|\\|\\||<<|>>|[-+*/%|&^!=<>]=|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "typescript",
+    "extensions": ["ts","tsx","mts","cts"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "//.*"},
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "`", "end": "`", "escape": "\\", "multiline": true},
+      {"kind": "token", "element": "string", "pattern": "\\B/(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\[\\s])+/[dgimsuvy]*"},
+      {"kind": "token", "element": "directive", "pattern": "@[$_\\p{XID_Start}][$\\p{XID_Continue}\\u200c\\u200d]*(?:\\.[$_\\p{XID_Start}][$\\p{XID_Continue}\\u200c\\u200d]*)*"},
+      {"kind": "token", "element": "identifier", "pattern": "#[$_\\p{XID_Start}][$\\p{XID_Continue}\\u200c\\u200d]*"},
+      {"kind": "words", "element": "keyword", "pattern": "[$_\\p{XID_Start}][$\\p{XID_Continue}\\u200c\\u200d]*", "words": [
+        "abstract", "accessor", "any", "as", "asserts", "async", "await", "bigint", "boolean",
+        "break", "case", "catch", "class", "const", "constructor", "continue", "debugger",
+        "declare", "default", "delete", "do", "else", "enum", "export", "extends", "false",
+        "finally", "for", "from", "function", "get", "global", "if", "implements", "import", "in",
+        "infer", "instanceof", "interface", "intrinsic", "is", "keyof", "let", "module",
+        "namespace", "never", "new", "null", "number", "object", "of", "out", "override",
+        "package", "private", "protected", "public", "readonly", "require", "return", "satisfies",
+        "set", "static", "string", "super", "switch", "symbol", "this", "throw", "true", "try",
+        "type", "typeof", "undefined", "unique", "unknown", "using", "var", "void", "while",
+        "with", "yield"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:0[xX][a-fA-F0-9_]+n?|0[bB][01_]+n?|0[oO][0-7_]+n?|[0-9][0-9_]*n|(?:[0-9][0-9_]*(?:\\.[0-9_]*)?|\\.[0-9][0-9_]*)(?:[eE][+-]?[0-9][0-9_]*)?)"},
+      {"kind": "token", "element": "operator", "pattern": "(?:>>>=?|<<=?|>>=?|===|!==|=>|\\.\\.\\.|\\?\\?=?|\\?\\.|\\*\\*=?|\\+\\+|--|&&=?|\\|\\|=?|[-+*/%|&^!=<>]=|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "perl",
+    "extensions": ["pl","pm"],
+    "rules": [
+      {"kind": "region", "element": "comment", "start": "^=(?:head[0-9]|item|pod)", "end": "^=cut.*", "multiline": true},
+      {"kind": "region", "element": "comment", "start": "^=over", "end": "^=back.*", "multiline": true},
+      {"kind": "region", "element": "comment", "start": "^=begin", "end": "^=end.*", "multiline": true},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "multiline": true, "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "multiline": true, "escape": "\\"},
+      {"kind": "token", "element": "string", "pattern": "(?:q(?:q|w)?(?:\\([^)]*\\)|\\[[^\\]]*\\]|\\{[^}]*\\}|<[^>]*>)|(?:tr|s)(?:#[^#]*#[^#]*#|/[^/]*/[^/]*/|![^!]*![^!]*!|\\([^)]*\\)[^)]*\\)|\\[[^\\]]*\\][^\\]]*\\]|\\{[^}]*\\}[^}]*\\}|\\|[^|]*\\|[^|]*\\|)|/[^/]*/)"},
+      {"kind": "token", "element": "comment", "pattern": "#.*"},
+      {"kind": "words", "element": "keyword", "pattern": "(?:[$@%]?[A-Za-z_][A-Za-z0-9_]*|\\$[&\\x27\\x60])", "words": [
+        "my", "our", "local", "state", "package", "use", "require", "sub", "if", "elsif", "else",
+        "unless", "given", "when", "for", "foreach", "while", "until", "do", "next", "last",
+        "redo", "return", "continue", "undef", "and", "or", "not", "xor", "eq", "ne", "lt", "gt",
+        "cmp", "print", "say", "printf", "open", "close", "die", "warn", "map", "grep", "sort",
+        "join", "split", "reverse", "push", "pop", "unshift", "shift", "keys", "values", "each",
+        "exists", "defined", "delete", "bless", "ref", "scalar", "length", "substr", "sprintf",
+        "int", "abs", "eval", "exit", "chomp", "chop", "caller", "chmod", "chdir", "system",
+        "exec", "wait", "select", "time", "sleep", "read", "write", "seek", "tell", "filetest",
+        "lc", "uc", "lcfirst", "ucfirst", "index", "rindex", "chr", "ord", "hex", "oct", "sin",
+        "cos", "rand", "srand", "sqrt", "exp", "log", "atan2", "glob", "readline", "readlink",
+        "mkdir", "rmdir", "rename", "unlink", "stat", "pack", "unpack", "splice", "wantarray",
+        "tie", "untie", "tied", "binmode", "flock", "fork", "kill", "goto", "BEGIN", "END",
+        "AUTOLOAD", "DESTROY"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?:0[xX][a-fA-F0-9]+|[0-9]+(?:\\.[0-9]+)?)"},
+      {"kind": "token", "element": "operator", "pattern": "[+*/%=.!:;(){}\\[\\],<>?#|&^~-]"}
+    ]
+  },
+  {
+    "name": "python",
+    "extensions": ["py"],
+    "fold_case": ["keyword","number"],
+    "rules": [
+      {"kind": "region", "element": "string", "start": "\"\"\"", "end": "\"\"\"", "multiline": true},
+      {"kind": "region", "element": "string", "start": "'''", "end": "'''", "multiline": true},
+      {"kind": "region", "element": "string", "start": "'", "end": "'", "escape": "\\"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "token", "element": "comment", "pattern": "[ \\t]*#.*|[ \\t]+$"},
+      {"kind": "token", "element": "indent", "pattern": "^[ \\t]+"},
+      {"kind": "words", "element": "keyword", "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "False", "None", "True", "and", "as", "assert", "async", "await", "break", "class",
+        "continue", "def", "del", "elif", "else", "except", "finally", "for", "from", "global",
+        "if", "import", "in", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return",
+        "try", "while", "with", "yield"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"},
+      {"kind": "token", "element": "operator", "pattern": "[+*/%=.!:;(){}\\[\\],<>?#|&^~-]"}
+    ]
+  },
+  {
+    "name": "reg",
+    "extensions": ["ini","reg"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "^[ \\t]*;.*"},
+      {"kind": "region", "element": "string", "start": "\"", "end": "\"", "escape": "\\"},
+      {"kind": "token", "element": "keyword", "pattern": "\\b(?:dword|hex(?:\\([0-9a-f]\\))?)"},
+      {"kind": "token", "element": "operator", "pattern": "[=:]"}
+    ]
+  },
+  {
+    "name": "sql",
+    "extensions": ["dsql","sql"],
+    "fold_case": ["keyword","identifier","number"],
+    "rules": [
+      {"kind": "token", "element": "comment", "pattern": "--.*"},
+      {"kind": "region", "element": "comment", "start": "/\\*", "end": "\\*/", "multiline": true},
+      {"kind": "token", "element": "string", "pattern": "[Nn]?'(?:\\\\.|''|[^'\\\\])*'"},
+      {"kind": "token", "element": "string", "pattern": "[Nn]?\"(?:\\\\.|\"\"|[^\"\\\\])*\""},
+      {"kind": "words", "element": "keyword", "insensitive": true, "pattern": "[#@]{0,2}[A-Za-z_][A-Za-z0-9_]*", "words": [
+        "absolute", "action", "add", "admin", "after", "all", "alter", "always", "and", "any",
+        "are", "array", "as", "asc", "assertion", "assignment", "asymmetric", "at",
+        "authorization", "avg", "before", "begin", "between", "binary", "bit", "blob", "boolean",
+        "both", "by", "call", "called", "cascade", "cascaded", "case", "cast", "catalog", "char",
+        "character", "check", "clob", "close", "coalesce", "collate", "collation", "column",
+        "commit", "condition", "connect", "connection", "constraint", "constraints",
+        "constructor", "contains", "continue", "convert", "corresponding", "count", "create",
+        "cross", "cube", "current", "current_date", "current_path", "current_time",
+        "current_timestamp", "current_user", "cursor", "cycle", "data", "database", "date", "day",
+        "deallocate", "dec", "decimal", "declare", "default", "deferrable", "deferred", "delete",
+        "depth", "desc", "describe", "descriptor", "diagnostics", "disconnect", "distinct", "do",
+        "domain", "double", "drop", "each", "else", "end", "escape", "except", "exception",
+        "exec", "execute", "exists", "external", "extract", "false", "fetch", "filter", "first",
+        "float", "for", "foreign", "free", "from", "full", "function", "get", "global", "go",
+        "goto", "grant", "group", "grouping", "having", "hold", "hour", "identity", "if",
+        "immediate", "in", "index", "indicator", "initially", "inner", "inout", "input",
+        "insensitive", "insert", "int", "integer", "intersect", "interval", "into", "is",
+        "isolation", "join", "key", "language", "large", "last", "lateral", "leading", "left",
+        "level", "like", "limit", "local", "lower", "match", "max", "min", "minute", "modify",
+        "module", "month", "names", "national", "natural", "nchar", "new", "no", "none", "not",
+        "null", "nullif", "numeric", "object", "of", "off", "offset", "old", "on", "only", "open",
+        "option", "or", "order", "out", "outer", "output", "over", "overlaps", "pad", "parameter",
+        "partial", "partition", "path", "position", "precision", "prepare", "preserve", "primary",
+        "prior", "privileges", "procedure", "public", "range", "read", "reads", "real",
+        "recursive", "ref", "references", "referencing", "release", "restrict", "result",
+        "return", "returns", "revoke", "right", "rollback", "rollup", "row", "rows", "savepoint",
+        "schema", "scroll", "search", "second", "section", "select", "sequence", "session",
+        "session_user", "set", "sets", "size", "smallint", "some", "space", "specific", "sql",
+        "sqlcode", "sqlerror", "sqlstate", "start", "statement", "static", "substring", "sum",
+        "system", "table", "temporary", "then", "time", "timestamp", "to", "trailing",
+        "transaction", "translate", "translation", "trigger", "trim", "true", "union", "unique",
+        "unknown", "update", "upper", "usage", "user", "using", "value", "values", "varchar",
+        "varying", "view", "when", "whenever", "where", "while", "window", "with", "within",
+        "without", "work", "write", "year", "zone"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "[0-9]+"},
+      {"kind": "token", "element": "operator", "pattern": "(?:<>|<=|>=|:=|\\.\\.|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "vb",
+    "extensions": ["bas","cls","ctl","frm","vb","vbp","vbs"],
+    "fold_case": ["keyword","identifier","number"],
+    "weights": [["wp3","(?i)^(?:public|private)?\\s*(?:static)?\\s*(?:sub|function)\\s*\\(.*\\)"]],
+    "rules": [
+      {"kind": "token", "element": "string", "pattern": "\"(?:[^\"]|\"\")*(?:\"[Cc]?|$)"},
+      {"kind": "token", "element": "comment", "pattern": "'.*|(?i:\\brem(?:[ \\t].*|$))"},
+      {"kind": "words", "element": "keyword", "insensitive": true, "pattern": "[A-Za-z_][A-Za-z_0-9]*", "words": [
+        "AddHandler", "AddressOf", "Alias", "And", "AndAlso", "As", "Boolean", "ByRef", "Byte",
+        "ByVal", "Call", "Case", "Catch", "CBool", "CByte", "CChar", "CDate", "CDec", "CDbl",
+        "Char", "CInt", "Class", "CLng", "CObj", "Const", "Continue", "CSng", "CStr", "CType",
+        "Date", "Decimal", "Declare", "Default", "Delegate", "Dim", "DirectCast", "Do", "Double",
+        "Each", "Else", "ElseIf", "End", "EndIf", "Enum", "Erase", "Error", "Event", "Exit",
+        "False", "Finally", "For", "Friend", "Function", "Get", "GetType", "Global", "GoSub",
+        "GoTo", "Handles", "If", "Implements", "Imports", "In", "Inherits", "Integer",
+        "Interface", "Is", "IsNot", "Let", "Lib", "Like", "Long", "Loop", "Me", "Mod", "Module",
+        "MustInherit", "MustOverride", "MyBase", "MyClass", "Namespace", "Narrowing", "New",
+        "Next", "Not", "Nothing", "NotInheritable", "NotOverridable", "Object", "Of", "On",
+        "Operator", "Option", "Optional", "Or", "OrElse", "Overloads", "Overridable", "Overrides",
+        "ParamArray", "Partial", "Private", "Property", "Protected", "Public", "RaiseEvent",
+        "ReadOnly", "ReDim", "RemoveHandler", "Resume", "Return", "Select", "Set", "Shadows",
+        "Shared", "Short", "Single", "Static", "Step", "Stop", "String", "Structure", "Sub",
+        "SyncLock", "Then", "Throw", "To", "True", "Try", "TryCast", "Type", "TypeOf", "Using",
+        "Variant", "Wend", "When", "While", "With", "WithEvents", "WriteOnly", "Xor"
+      ]},
+      {"kind": "token", "element": "number", "pattern": "(?i:&h[0-9a-f]+|&o[0-7]+|[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?[silfrd]?)"},
+      {"kind": "token", "element": "operator", "pattern": "(?:<>|<=|>=|:=|\\.\\.|[+*/%=.!:;(){}\\[\\],<>?#|&^~-])"}
+    ]
+  },
+  {
+    "name": "xml",
+    "extensions": ["xml","xsd","xsl"],
+    "xml_markup": true,
+    "rules": [
+      {"kind": "region", "element": "comment", "start": "<!--", "end": "-->", "multiline": true},
+      {"kind": "token", "element": "directive", "pattern": "<!\\[CDATA\\[|\\]\\]>|<[!?][\\p{L}_:][\\w.:-]*|&(?:#[0-9]+|#x[0-9a-fA-F]+|[\\p{L}_:][\\w.:-]*);"},
+      {"kind": "token", "element": "keyword", "pattern": "</?[\\p{L}_:][\\w.:-]*"},
+      {"kind": "token", "element": "operator", "pattern": "/>|\\?>|[<>='\"]"}
+    ]
+  }
+]

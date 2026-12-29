@@ -1,0 +1,30 @@
+## Table
+
+table-title = Confronto tabelle
+table-table-compare-tooltip = Confronto tabelle  ·  Ctrl+Maiusc+Invio
+table-bytes-and-offsets = Byte e indirizzi
+table-two-local-folders = Due cartelle locali
+table-csv-and-tsv = CSV e TSV
+table-click-a-column-to-add-or-remove-a-key = Clic su una colonna per aggiungere o togliere una chiave  ·  Ctrl+K
+table-column-missing-from-one-table = Colonna assente in una tabella
+table-columns = Colonne
+table-copy-cell-tooltip = Copia cella  ·  Ctrl+C
+table-delimiter-hint = Alterna automatico, virgola, tabulazione, punto e virgola e barra verticale
+table-duplicate-key = Chiave duplicata
+table-empty-key = Chiave vuota
+table-headers = Intestazioni
+table-key = Chiave
+table-line = Riga
+table-missing-key = Chiave assente
+table-name = Nome
+table-next-columns = Colonne successive
+table-no = No
+table-no-changed-rows = Nessuna riga modificata
+table-no-data-rows = Nessuna riga di dati
+table-previous-columns = Colonne precedenti
+table-rows = Righe
+table-separator = Separatore
+table-row-mode-hint = Alterna righe automatiche e posizioni fisse e rimuovi le chiavi.
+table-yes = Sì
+table-empty = ‹vuoto›
+table-missing = ‹assente›

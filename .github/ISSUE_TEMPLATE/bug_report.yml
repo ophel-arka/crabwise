@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a reproducible problem in Crabwise.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a suspected security issue, follow SECURITY.md and keep the details private.
+        Please remove personal paths and confidential data from all examples and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Crabwise version or commit
+      description: Run `crabwise-cli --version` or provide the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and installation method
+      placeholder: Ubuntu 24.04, portable Desktop archive
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the commands or clicks and the smallest safe sample inputs you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Where did Crabwise behave differently from what you expected?
+    validations:
+      required: true

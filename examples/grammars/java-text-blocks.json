@@ -1,0 +1,18 @@
+{
+  "name": "java-modern",
+  "extends": "java",
+  "extensions": [
+    "java",
+    "jav"
+  ],
+  "rules": [
+    {
+      "kind": "region",
+      "element": "string",
+      "start": "\"\"\"[ \\t\\f]*$",
+      "end": "\"\"\"",
+      "multiline": true,
+      "escape": "\\"
+    }
+  ]
+}

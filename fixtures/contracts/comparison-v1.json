@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "kind": "comparison",
+  "limits": {
+    "timeout_ms": null,
+    "max_memory_mib": 512,
+    "max_myers_work": 100000000
+  },
+  "algorithm": "standard",
+  "settings": {
+    "similarity": true,
+    "skew_tolerance": 2000,
+    "max_work": 100000000
+  },
+  "diagnostics": {
+    "work": 11,
+    "dp_cells": 4,
+    "windows": 1,
+    "candidates": 0,
+    "trimmed": 0,
+    "early_stops": 0,
+    "patience_anchors": 0,
+    "standard_fallbacks": 0,
+    "steps": [
+      {
+        "kind": "window",
+        "left": {
+          "start": 1,
+          "end": 3
+        },
+        "right": {
+          "start": 1,
+          "end": 3
+        }
+      },
+      {
+        "kind": "partial_dp",
+        "left": {
+          "start": 1,
+          "end": 3
+        },
+        "right": {
+          "start": 1,
+          "end": 3
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "rules": {
+    "profile": "plain",
+    "keep_comments": false,
+    "ignore_case": false,
+    "ignore_leading_space": false,
+    "ignore_inner_space": false,
+    "ignore_trailing_space": false,
+    "ignore_eol": false,
+    "ignore_blank_lines": false,
+    "ignore_unimportant_orphans": false,
+    "weights": [],
+    "substitutions": []
+  },
+  "view": {
+    "pairing": "by_position",
+    "ignore_unimportant": false,
+    "inline": true
+  },
+  "left": {
+    "encoding": "utf8",
+    "bom": false,
+    "lines": [
+      {
+        "text": "A",
+        "ending": "lf",
+        "source_bytes": {
+          "start": 0,
+          "end": 2
+        },
+        "spans": [
+          {
+            "range": {
+              "start": 0,
+              "end": 1
+            },
+            "element": "text",
+            "significant": true
+          }
+        ],
+        "substitutions": [],
+        "weight": 70,
+        "weight_rule": null,
+        "significant": true,
+        "key": "A",
+        "crc": 1464111940
+      },
+      {
+        "text": "B",
+        "ending": "lf",
+        "source_bytes": {
+          "start": 2,
+          "end": 4
+        },
+        "spans": [
+          {
+            "range": {
+              "start": 0,
+              "end": 1
+            },
+            "element": "text",
+            "significant": true
+          }
+        ],
+        "substitutions": [],
+        "weight": 70,
+        "weight_rule": null,
+        "significant": true,
+        "key": "B",
+        "crc": 2087305351
+      },
+      {
+        "text": "C",
+        "ending": "lf",
+        "source_bytes": {
+          "start": 4,
+          "end": 6
+        },
+        "spans": [
+          {
+            "range": {
+              "start": 0,
+              "end": 1
+            },
+            "element": "text",
+            "significant": true
+          }
+        ],
+        "substitutions": [],
+        "weight": 70,
+        "weight_rule": null,
+        "significant": true,
+        "key": "C",
+        "crc": 1702031814
+      }
+    ]
+  },
+  "right": {
+    "encoding": "utf8",
+    "bom": false,
+    "lines": [
+      {
+        "text": "A",
+        "ending": "lf",
+        "source_bytes": {
+          "start": 0,
+          "end": 2
+        },
+        "spans": [
+          {
+            "range": {
+              "start": 0,
+              "end": 1
+            },
+            "element": "text",
+            "significant": true
+          }
+        ],
+        "substitutions": [],
+        "weight": 70,
+        "weight_rule": null,
+        "significant": true,
+        "key": "A",
+        "crc": 1464111940
+      },
+      {
+        "text": "X",
+        "ending": "lf",
+        "source_bytes": {
+          "start": 2,
+          "end": 4
+        },
+        "spans": [
+          {
+            "range": {
+              "start": 0,
+              "end": 1
+            },
+            "element": "text",
+            "significant": true
+          }
+        ],
+        "substitutions": [],
+        "weight": 70,
+        "weight_rule": null,
+        "significant": true,
+        "key": "X",
+        "crc": 3427023452
+      },
+      {
+        "text": "C",
+        "ending": "lf",
+        "source_bytes": {
+          "start": 4,
+          "end": 6
+        },
+        "spans": [
+          {
+            "range": {
+              "start": 0,
+              "end": 1
+            },
+            "element": "text",
+            "significant": true
+          }
+        ],
+        "substitutions": [],
+        "weight": 70,
+        "weight_rule": null,
+        "significant": true,
+        "key": "C",
+        "crc": 1702031814
+      }
+    ]
+  },
+  "encoding_changed": false,
+  "outcome": "different",
+  "edits": [
+    {
+      "kind": "equal",
+      "left": {
+        "start": 0,
+        "end": 1
+      },
+      "right": {
+        "start": 0,
+        "end": 1
+      },
+      "class": "equal",
+      "visible": true
+    },
+    {
+      "kind": "replace",
+      "left": {
+        "start": 1,
+        "end": 2
+      },
+      "right": {
+        "start": 1,
+        "end": 2
+      },
+      "class": "important",
+      "visible": true,
+      "inline": [
+        {
+          "kind": "replace",
+          "left": {
+            "start": 0,
+            "end": 1
+          },
+          "right": {
+            "start": 0,
+            "end": 1
+          }
+        }
+      ]
+    },
+    {
+      "kind": "equal",
+      "left": {
+        "start": 2,
+        "end": 3
+      },
+      "right": {
+        "start": 2,
+        "end": 3
+      },
+      "class": "equal",
+      "visible": true
+    }
+  ]
+}

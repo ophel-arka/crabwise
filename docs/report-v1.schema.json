@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crabwise CLI report v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "algorithm", "limits", "settings", "rules"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"enum": ["comparison", "merge"]},
+    "algorithm": {"enum": ["standard", "myers", "patience", "position"]},
+    "limits": {
+      "type": "object",
+      "required": ["timeout_ms", "max_memory_mib", "max_myers_work"],
+      "properties": {
+        "timeout_ms": {"$ref": "#/$defs/optionalIndex"},
+        "max_memory_mib": {"$ref": "#/$defs/positive"},
+        "max_myers_work": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": ["similarity", "skew_tolerance", "max_work"],
+      "properties": {
+        "similarity": {"type": "boolean"},
+        "skew_tolerance": {"$ref": "#/$defs/optionalIndex"},
+        "max_work": {"$ref": "#/$defs/optionalIndex"}
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["profile", "keep_comments", "ignore_case", "ignore_leading_space",
+        "ignore_inner_space", "ignore_trailing_space", "ignore_eol", "ignore_blank_lines",
+        "ignore_unimportant_orphans", "weights", "substitutions"],
+      "properties": {
+        "profile": {"type": "string"},
+        "keep_comments": {"type": "boolean"},
+        "ignore_case": {"type": "boolean"},
+        "ignore_leading_space": {"type": "boolean"},
+        "ignore_inner_space": {"type": "boolean"},
+        "ignore_trailing_space": {"type": "boolean"},
+        "ignore_eol": {"type": "boolean"},
+        "ignore_blank_lines": {"type": "boolean"},
+        "ignore_unimportant_orphans": {"type": "boolean"},
+        "weights": {"type": "array", "items": {"$ref": "#/$defs/rulePair"}},
+        "substitutions": {"type": "array", "items": {"$ref": "#/$defs/rulePair"}}
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": ["view", "left", "right", "outcome", "edits", "encoding_changed"],
+      "properties": {
+        "kind": {"const": "comparison"},
+        "left": {"$ref": "#/$defs/document"},
+        "right": {"$ref": "#/$defs/document"},
+        "encoding_changed": {"type": "boolean"},
+        "outcome": {"enum": ["identical", "equivalent", "different"]},
+        "view": {
+          "type": "object",
+          "required": ["pairing", "ignore_unimportant", "inline"],
+          "properties": {
+            "pairing": {"$ref": "#/$defs/pairing"},
+            "ignore_unimportant": {"type": "boolean"},
+            "inline": {"type": "boolean"}
+          }
+        },
+        "edits": {
+          "type": "array",
+          "items": {
+            "allOf": [{"$ref": "#/$defs/edit"}],
+            "required": ["class", "visible"],
+            "properties": {
+              "class": {"$ref": "#/$defs/class"},
+              "visible": {"type": "boolean"},
+              "inline": {"type": "array", "items": {"$ref": "#/$defs/edit"}}
+            }
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "required": ["work", "dp_cells", "windows", "candidates", "trimmed", "early_stops",
+            "patience_anchors", "standard_fallbacks", "steps", "truncated"],
+          "properties": {
+            "work": {"$ref": "#/$defs/index"},
+            "dp_cells": {"$ref": "#/$defs/index"},
+            "windows": {"$ref": "#/$defs/index"},
+            "candidates": {"$ref": "#/$defs/index"},
+            "trimmed": {"$ref": "#/$defs/index"},
+            "early_stops": {"$ref": "#/$defs/index"},
+            "patience_anchors": {"$ref": "#/$defs/index"},
+            "standard_fallbacks": {"$ref": "#/$defs/index"},
+            "truncated": {"type": "boolean"},
+            "steps": {"type": "array", "items": {
+              "type": "object", "required": ["kind", "left", "right"],
+              "properties": {
+                "kind": {"type": "string"},
+                "left": {"$ref": "#/$defs/range"}, "right": {"$ref": "#/$defs/range"},
+                "weight": {"$ref": "#/$defs/index"}
+              }
+            }}
+          }
+        }
+      }
+    },
+    {
+      "required": ["pairing", "policy", "encodings", "encoding", "marker_ending",
+        "stats", "sections", "conflicts", "unresolved"],
+      "properties": {
+        "kind": {"const": "merge"},
+        "pairing": {"$ref": "#/$defs/pairing"},
+        "policy": {"oneOf": [
+          {"const": "direct"},
+          {"type": "object", "required": ["nearby"], "properties": {"nearby": {"$ref": "#/$defs/index"}}}
+        ]},
+        "encodings": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/encoding"}},
+        "encoding": {"$ref": "#/$defs/encoding"},
+        "marker_ending": {"$ref": "#/$defs/ending"},
+        "stats": {
+          "type": "object",
+          "required": ["rows", "insertion_alignments", "standard_fallbacks", "work", "dp_cells"],
+          "properties": {
+            "rows": {"$ref": "#/$defs/index"},
+            "insertion_alignments": {"$ref": "#/$defs/index"},
+            "standard_fallbacks": {"$ref": "#/$defs/index"},
+            "work": {"$ref": "#/$defs/index"},
+            "dp_cells": {"$ref": "#/$defs/index"}
+          }
+        },
+        "unresolved": {"$ref": "#/$defs/index"},
+        "sections": {"type": "array", "items": {
+          "allOf": [{"$ref": "#/$defs/triple"}],
+          "required": ["rows", "origin", "differences"],
+          "properties": {
+            "rows": {"$ref": "#/$defs/range"},
+            "origin": {"enum": ["base", "left", "right", "both", "conflict"]},
+            "cause": {"enum": ["concurrent_insertion", "delete_modify", "different_changes",
+              "equivalent_changes", "line_ending", "lexical_context"]},
+            "conflict": {"$ref": "#/$defs/positive"},
+            "differences": {
+              "type": "object", "required": ["base_left", "base_right", "left_right"],
+              "properties": {
+                "base_left": {"$ref": "#/$defs/class"},
+                "base_right": {"$ref": "#/$defs/class"},
+                "left_right": {"$ref": "#/$defs/class"}
+              }
+            }
+          }
+        }},
+        "conflicts": {"type": "array", "items": {
+          "allOf": [{"$ref": "#/$defs/triple"}],
+          "required": ["id", "kind", "sections", "resolution"],
+          "properties": {
+            "id": {"$ref": "#/$defs/positive"},
+            "kind": {"enum": ["direct", "nearby"]},
+            "sections": {"$ref": "#/$defs/range"},
+            "resolution": {"enum": [null, "left", "right", "base", "both", "combine"]}
+          }
+        }}
+      }
+    }
+  ],
+  "$defs": {
+    "index": {"type": "integer", "minimum": 0},
+    "positive": {"type": "integer", "minimum": 1},
+    "optionalIndex": {"type": ["integer", "null"], "minimum": 0},
+    "pairing": {"enum": ["by_position", "separate"]},
+    "class": {"enum": ["equal", "unimportant", "substitution", "important"]},
+    "encoding": {"enum": ["utf8", "utf8_bom", "utf16_le", "utf16_be", "utf16_le_no_bom", "utf16_be_no_bom", "windows_1252", "iso_8859_1", "iso_8859_15", "windows_1250", "windows_1251", "cp850", "cp437", "shift_jis", "gb18030"]},
+    "ending": {"enum": ["lf", "cr", "crlf", "missing"]},
+    "rulePair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}},
+    "range": {
+      "type": "object", "required": ["start", "end"],
+      "properties": {"start": {"$ref": "#/$defs/index"}, "end": {"$ref": "#/$defs/index"}}
+    },
+    "edit": {
+      "type": "object", "required": ["kind", "left", "right"],
+      "properties": {
+        "kind": {"enum": ["equal", "delete", "insert", "replace"]},
+        "left": {"$ref": "#/$defs/range"}, "right": {"$ref": "#/$defs/range"}
+      }
+    },
+    "triple": {
+      "type": "object", "required": ["base", "left", "right"],
+      "properties": {
+        "base": {"$ref": "#/$defs/range"}, "left": {"$ref": "#/$defs/range"},
+        "right": {"$ref": "#/$defs/range"}
+      }
+    },
+    "document": {
+      "type": "object", "required": ["encoding", "bom", "lines"],
+      "properties": {
+        "encoding": {"$ref": "#/$defs/encoding"},
+        "bom": {"type": "boolean"},
+        "lines": {"type": "array", "items": {
+          "type": "object",
+          "required": ["text", "ending", "source_bytes", "spans", "substitutions",
+            "weight", "weight_rule", "significant", "key", "crc"],
+          "properties": {
+            "text": {"type": "string"},
+            "ending": {"$ref": "#/$defs/ending"},
+            "source_bytes": {"$ref": "#/$defs/range"},
+            "weight": {"$ref": "#/$defs/index"},
+            "weight_rule": {"$ref": "#/$defs/optionalIndex"},
+            "significant": {"type": "boolean"},
+            "key": {"type": "string"},
+            "crc": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+            "spans": {"type": "array", "items": {
+              "type": "object", "required": ["range", "element", "significant"],
+              "properties": {
+                "range": {"$ref": "#/$defs/range"}, "element": {"type": "string"},
+                "significant": {"type": "boolean"}
+              }
+            }},
+            "substitutions": {"type": "array", "items": {
+              "type": "object", "required": ["range", "rule"],
+              "properties": {"range": {"$ref": "#/$defs/range"}, "rule": {"$ref": "#/$defs/index"}}
+            }}
+          }
+        }}
+      }
+    }
+  }
+}

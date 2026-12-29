@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crabwise hex comparison v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "limits", "alignment", "sizes", "columns", "changes", "positional_fallbacks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "hex"},
+    "limits": {
+      "type": "object",
+      "required": ["timeout_ms", "max_memory_mib", "max_myers_work"],
+      "properties": {
+        "timeout_ms": {"type": ["integer", "null"], "minimum": 0},
+        "max_memory_mib": {"type": "integer", "minimum": 1},
+        "max_myers_work": {"type": "integer", "minimum": 1}
+      }
+    },
+    "alignment": {"enum": ["auto", "position"]},
+    "sizes": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/index"}},
+    "columns": {"$ref": "#/$defs/index"},
+    "positional_fallbacks": {"$ref": "#/$defs/index"},
+    "changes": {"type": "array", "items": {"$ref": "#/$defs/change"}}
+  },
+  "$defs": {
+    "index": {"type": "integer", "minimum": 0},
+    "span": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"$ref": "#/$defs/index"},
+        "end": {"$ref": "#/$defs/index"}
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["kind", "left", "right", "column"],
+      "properties": {
+        "kind": {"enum": ["insert", "delete", "replace"]},
+        "left": {"$ref": "#/$defs/span"},
+        "right": {"$ref": "#/$defs/span"},
+        "column": {"$ref": "#/$defs/index"}
+      }
+    }
+  }
+}

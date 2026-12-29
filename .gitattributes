@@ -1,0 +1,21 @@
+* text=auto
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+*.svg text eol=lf
+*.png binary
+*.rc text eol=crlf
+/LICENSE text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+*.ftl text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+*.desktop text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+/scripts/notices/*.txt text eol=lf
+/fixtures/** -text whitespace=cr-at-eol

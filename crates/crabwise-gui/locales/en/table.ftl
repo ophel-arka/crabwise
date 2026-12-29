@@ -1,0 +1,30 @@
+## Table
+
+table-title = Table compare
+table-table-compare-tooltip = Table compare  ·  Ctrl+Shift+Enter
+table-bytes-and-offsets = Bytes and offsets
+table-two-local-folders = Two local folders
+table-csv-and-tsv = CSV and TSV
+table-click-a-column-to-add-or-remove-a-key = Click a column to add or remove a key  ·  Ctrl+K
+table-column-missing-from-one-table = Column missing from one table
+table-columns = Columns
+table-copy-cell-tooltip = Copy cell  ·  Ctrl+C
+table-delimiter-hint = Cycle through auto, comma, tab, semicolon and pipe
+table-duplicate-key = Duplicate key
+table-empty-key = Empty key
+table-headers = Headers
+table-key = Key
+table-line = Line
+table-missing-key = Missing key
+table-name = Name
+table-next-columns = Next columns
+table-no = No
+table-no-changed-rows = No changed rows
+table-no-data-rows = No data rows
+table-previous-columns = Previous columns
+table-rows = Rows
+table-separator = Separator
+table-row-mode-hint = Switch between automatic rows and fixed positions. This clears keys.
+table-yes = Yes
+table-empty = ‹empty›
+table-missing = ‹missing›
