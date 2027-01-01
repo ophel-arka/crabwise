@@ -4,7 +4,7 @@
 
 On GitHub, open the repository's **Security** tab and choose **Report a vulnerability**. See [GitHub's private reporting instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).
 
-If that option is unavailable, open an issue asking for a private reporting channel. Keep the details, attachments and reproduction steps private until a maintainer provides that channel.
+If that option is unavailable, email [ophel_arka@proton.me](mailto:ophel_arka@proton.me). Keep vulnerability details, attachments and reproduction steps out of public issues and pull requests.
 
 In the private report, include the affected version, operating system, installation method, impact and steps to reproduce. Tell us which files or settings are required. Use synthetic data and remove credentials, private paths and unrelated logs.
 

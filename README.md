@@ -4,6 +4,10 @@ Compare local files and folders, copy changes between revisions, and resolve thr
 
 [Get started](#choose-a-download) · [User guide](docs/guide.md) · [Build from source](#build-from-source) · [Contribute](CONTRIBUTING.md)
 
+> I started Crabwise for my own use. None of the diff and merge tools I tried quite fit the way I work, so I decided to build my own app from scratch.
+>
+> I **vibe-coded the entire project with AI agents**. I described what I wanted, tried each version on my own files, and guided the agents as they wrote and refined the code.
+
 ![Connected view links changes in the tax rate and shipping rules between two revisions of orders.py](docs/screenshots/connected-diff.png)
 
 ## Choose a download
